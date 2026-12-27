@@ -12,12 +12,12 @@ public sealed class SpotifyWallpaperSync(
     ILogger<SpotifyWallpaperSync> log) : BackgroundService
 {
     private readonly object _gate = new();
-    private readonly string _disabled = Path.Combine(config.DataDir, "spotify-wallpaper.disabled");
+    private readonly string _enabled = Path.Combine(config.DataDir, "spotify-wallpaper.enabled");
     private readonly string _backup = Path.Combine(config.DataDir, "wallpaper.spotify-backup");
     private readonly string _backupInfo = Path.Combine(config.DataDir, "wallpaper.spotify-backup-info");
     private string? _lastTrack;
 
-    public bool Enabled => !File.Exists(_disabled);
+    public bool Enabled => File.Exists(_enabled);
 
     /// <summary>Changes the switch through the local settings API.</summary>
     public void SetEnabled(bool enabled)
@@ -26,13 +26,13 @@ public sealed class SpotifyWallpaperSync(
         {
             if (enabled)
             {
-                try { File.Delete(_disabled); }
+                try { Directory.CreateDirectory(config.DataDir); File.WriteAllText(_enabled, "enabled"); }
                 catch (Exception ex) { log.LogWarning("Spotify wallpaper: could not enable: {Message}", ex.Message); throw; }
                 return;
             }
 
             Directory.CreateDirectory(config.DataDir);
-            File.WriteAllText(_disabled, "disabled");
+            TryDelete(_enabled);
             RestoreOriginal();
             _lastTrack = null;
         }
