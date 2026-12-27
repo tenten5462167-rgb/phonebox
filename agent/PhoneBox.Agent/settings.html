@@ -1445,6 +1445,8 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
             <div class="field" style="margin:0;width:110px"><label data-i18n="s.display.wallpaperBlur">Blur (px)</label><input type="number" min="0" max="20" data-bind="display.wallpaper.blur" data-type="int"></div>
           </div>
           <span class="hint" data-i18n="s.display.wallpaperHint">A JPEG, PNG or WEBP picture (up to 4 MB) behind every page. It is saved at once; Darken and Blur are saved with the other settings.</span></div>
+        <label class="check"><input type="checkbox" data-bind="display.spotifyAlbumArtWallpaper"> <span data-i18n="s.display.spotifyAlbumArtWallpaper">Use Spotify album artwork as wallpaper (Windows)</span></label>
+        <span class="hint" data-i18n="s.display.spotifyAlbumArtWallpaperHint" style="display:block;margin:-4px 0 10px">When enabled, the actual PhoneBox wallpaper changes to the currently playing Spotify album cover. Your previous wallpaper is restored when you turn this off.</span>
         <div class="field" style="max-width:420px"><label data-i18n="s.display.orientation">Orientation</label>
           <select data-bind="display.orientation"><option value="landscape" data-i18n="s.display.orientation.landscape">Landscape</option><option value="portrait" data-i18n="s.display.orientation.portrait">Portrait</option><option value="auto" data-i18n="s.display.orientation.auto">Follow the phone</option></select>
           <span class="hint" data-i18n="s.display.orientationHint">You design pages in landscape; in portrait the panel arranges the widgets by itself, top to bottom. Tablets use the same pages, just bigger.</span></div>
