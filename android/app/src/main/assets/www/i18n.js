@@ -9859,6 +9859,8 @@
       's.display.wallpaperRemoved': 'Η ταπετσαρία αφαιρέθηκε.',
       's.opencode.shareSessionTitles': 'Εμφάνιση των τίτλων συνεδριών OpenCode στο τηλέφωνο (το OpenCode τους βγάζει από τη συνομιλία)',
       's.opencode.shareConversation': 'Εμφάνιση συνομιλίας OpenCode στο τηλέφωνο (πρόσφατα αιτήματα και απαντήσεις της τοπικής υπηρεσίας)',
+      's.display.spotifyAlbumArtWallpaper': 'Use Spotify album artwork as wallpaper (Windows)',
+      's.display.spotifyAlbumArtWallpaperHint': 'When enabled, the actual PhoneBox wallpaper changes to the currently playing Spotify album cover. Your previous wallpaper is restored when you turn this off.',
     },
     vi: {
       "s.ap.widgetSettingsTab": "Cài đặt",
@@ -11109,6 +11111,8 @@
       's.battery.leadHead': 'Điện thoại cắm sạc liên tục sẽ nhanh hỏng pin. PhoneBox có thể giữ pin trong khoảng hai',
       's.battery.leadMid': 'mức bằng cách bật/tắt nguồn sạc của điện thoại. Điện thoại không tự ngừng sạc nếu không root, nên nguồn được ngắt',
       's.wh.payloadHintFull': 'Payload JSON có thể mang <code>value</code>, <code>title</code>, <code>sub</code>, <code>unit</code>, <code>icon</code>, <code>color</code>, <code>level</code> (ok / warn / error), <code>progress</code> (0&ndash;1 hoặc 0&ndash;100), <code>items</code> (một danh sách) và <code>ttl</code> (giây). Văn bản thuần hoặc một con số cũng dùng được. Thông báo nhận <code>title</code>, <code>text</code>, <code>level</code>, <code>vibrate</code>, <code>seconds</code>, <code>wake</code> (làm sáng màn hình ban đêm) và <code>page</code> (chuyển sang trang đó).',
+      's.display.spotifyAlbumArtWallpaper': 'Dùng ảnh bìa album Spotify làm hình nền (Windows)',
+      's.display.spotifyAlbumArtWallpaperHint': 'Khi bật, hình nền PhoneBox sẽ tự động đổi thành ảnh bìa album Spotify đang phát. Hình nền trước đó sẽ được khôi phục khi bạn tắt tùy chọn này.',
     },
     zh: {
       "s.ap.widgetSettingsTab": "设置",
