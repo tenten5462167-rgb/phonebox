@@ -735,6 +735,9 @@ public sealed class DisplayConfig
     public CustomFontWeightsConfig? CustomFontWeights { get; set; }
     /// <summary>How the uploaded wallpaper (Settings › Display) is drawn behind the pages.</summary>
     public WallpaperConfig Wallpaper { get; set; } = new();
+    /// <summary>Use Spotify album artwork as the actual wallpaper (Windows only, off by default).</summary>
+    [JsonConverter(typeof(OptInBoolJsonConverter))]
+    public bool SpotifyAlbumArtWallpaper { get; set; }
     /// <summary>UI language code ("auto", "en", "tr", "de", "fr", "es", "it", "pt", "pt-BR", "nl", "pl", "ru", "el", "vi", "zh").</summary>
     public string Language { get; set; } = "auto";
     /// <summary>The codes the panel and the settings page are translated into (i18n.js). Casing matters for pt-BR:
