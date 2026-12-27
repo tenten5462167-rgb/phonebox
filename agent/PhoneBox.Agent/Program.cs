@@ -199,6 +199,9 @@ builder.Services.AddSingleton<SpectrumAnalyzer>();
 AddMonitor<SystemMonitor>(builder.Services);
 AddMonitor<RtssMonitor>(builder.Services);
 AddMonitor<MediaMonitor>(builder.Services);
+#if WINDOWS
+AddMonitor<SpotifyWallpaperSync>(builder.Services);
+#endif
 AddMonitor<QuotaMonitor>(builder.Services);
 AddMonitor<LlamaSwapMonitor>(builder.Services);
 AddMonitor<BasaltMonitor>(builder.Services);
