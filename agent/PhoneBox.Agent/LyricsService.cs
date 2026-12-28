@@ -332,6 +332,33 @@ public sealed partial class LyricsService : IDisposable
                 return wide;
             }
         }
+        // LRCLIB remains the preferred source because it can provide timed lines. If it has no
+        // match, try Lyrics.ovh for plain lyrics. Never send metadata to a third party when the
+        // user configured their own LRCLIB-compatible server.
+        if (wide is null && server == Host)
+        {
+            try
+            {
+                var fallback = $"https://api.lyrics.ovh/v1/{Uri.EscapeDataString(artist)}/{Uri.EscapeDataString(title)}";
+                using var response = await _http.GetAsync(fallback);
+                if (response.IsSuccessStatusCode)
+                {
+                    using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+                    if (doc.RootElement.ValueKind == JsonValueKind.Object
+                        && doc.RootElement.TryGetProperty("lyrics", out var value)
+                        && value.ValueKind == JsonValueKind.String
+                        && !string.IsNullOrWhiteSpace(value.GetString()))
+                    {
+                        return new LyricsResult("ok", Plain: value.GetString()!.Trim(), Source: "lyrics.ovh");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // A fallback miss or outage must not turn a normal LRCLIB miss into a widget error.
+                _log.LogDebug("lyrics: secondary source unavailable ({Msg})", ex.GetBaseException().Message);
+            }
+        }
         return wide ?? new LyricsResult("notfound");
     }
 

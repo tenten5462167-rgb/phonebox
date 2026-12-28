@@ -359,7 +359,8 @@ W.lyrics = {
       rows = []; shown = -2; timedShown = null; seekable = null;
       stage = null; stageAt = -2; stageN = 0; stageFill = null; sizeW = 0; sizeH = 0; lastPos = -1;
       if (tickTimer) { clearTimeout(tickTimer); tickTimer = 0; }
-      credit.hidden = o.lookup !== true || !!result?.source; // the user's own files or their own server
+      credit.textContent = result?.source === 'lyrics.ovh' ? 'Lyrics.ovh' : 'LRCLIB';
+      credit.hidden = o.lookup !== true || result?.source === 'file' || result?.source === 'server'; // local files and a private server have no public-source credit
       box.classList.remove('timed', 'plain', 'staged', ...LOOKS.map((l) => 'lk-' + l));
       if (haze) { haze.remove(); haze = null; }
       if (!track) { list.replaceChildren(); say(t('w.lyrics.idle')); return; }
